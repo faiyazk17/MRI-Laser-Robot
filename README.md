@@ -4,6 +4,21 @@ A mathematical modeling and simulation framework for a 3-DOF MRI-guided prostate
 
 ![Robot Workspace and Prostate Coverage](assets/workspace_3d.png)
 
+## Why This Matters
+
+Focal laser ablation treats prostate cancer by heating and destroying only the tumour, not removing the whole prostate. This can spare patients side effects such as incontinence and impotence. Done inside an MRI scanner, the procedure lets clinicians see both the tumour and the heat as it spreads. A small robot inside the scanner bore can place the laser needle more precisely than a human hand in that cramped space. The robot only helps, though, if it can reach the tumour and knows exactly where it is relative to the MRI images.
+
+## The Questions It Explores
+
+**Can this robot design reach the entire prostate, and how accurately must the MRI locate the robot's markers for the ablation to fully destroy a lesion?**
+
+The project answers this with a full mathematical model of the robot and its registration to the scanner:
+
+1. **Reachability:** Using forward and inverse kinematics, it works out the joint ranges needed to cover the whole prostate and checks phantom targets against the robot's joint limits.
+2. **Error budget:** A 12 mm ablation zone has to completely cover a 6 mm lesion, so the needle can be off by at most **3 mm**.
+3. **Required imaging accuracy:** By simulating noisy marker measurements across the workspace, it finds where targeting is worst and shows that the MRI must locate markers to within about **0.60 mm** to keep error inside that 3 mm budget.
+4. **Working from raw scanner data:** It locates the robot's markers directly from MRI readout signals and identifies which marker is which.
+
 ## Key Capabilities
 
 - **MRI-to-Robot Registration** (`registration.py`) — 3-marker orthonormal frame construction and homogeneous transform chain `F_rob_from_MRI = F_rob_from_mar @ F_mar_from_MRI` with ground-truth validation.
